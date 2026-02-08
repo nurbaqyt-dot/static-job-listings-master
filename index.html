@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Listings | Static Design</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header"></header>
+    <div class="container">
+      <div class="">
+        <button id="allBtn" class="tag">All</button>
+      </div>
+    </div>
+    <script>
+      let allBtn = document.getElementById("allBtn");
+      let container = document.querySelector(".container");
+      let URL = "./data.json";
+
+      async function addContent() {
+        let promise = await fetch(URL);
+        let data = await promise.json();
+        for (let i = 0; i < data.length; i++) {
+          let content = document.createElement("div");
+          content.innerHTML = `
+          <div class="containery">
+          <div class="job-content">
+          <img src="${data[i].logo}" />
+          <div class="job-info">
+            <div class="job-header">
+              <span class="company-name">${data[i].company}</span>
+              <span class="badge badge--new">NEW!</span>
+            </div>
+            <h2 class="job-title">${data[i].position}</h2>
+            <div class="job-meta">
+              <span>${data[i].postedAt}</span> • <span>${data[i].contract}</span> •
+              <span>${data[i].location}</span>
+            </div>
+          </div>
+        </div>
+        <div class="job-tags">
+          <button class="tag">${data[i].role}</button>
+          <button class="tag">${data[i].level}</button>
+          <button class="tag">${data[i].tools}${data[i].languages[0]}</button>
+          <button class="tag">${data[i].languages[1]}</button>
+          <button class="tag">${data[i].languages[2]}</button>
+        </div>
+      </div></div>
+      `;
+          container.appendChild(content);
+        }
+      }
+      allBtn.addEventListener("click", addContent);
+    </script>
+  </body>
+</html>
