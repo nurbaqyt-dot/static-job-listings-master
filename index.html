@@ -28,7 +28,7 @@
         for (let i = 0; i < data.length; i++) {
           let content = document.createElement("div");
           content.innerHTML = `
-          <div class="containery">
+          <div style = "display:flex" class="containery">
           <div class="job-content">
           <img src="${data[i].logo}" />
           <div class="job-info">
@@ -44,8 +44,8 @@
           </div>
         </div>
         <div class="job-tags">
-          <button class="tag">${data[i].role}</button>
-          <button class="tag">${data[i].level}</button>
+          <button class="tagl">${data[i].role}</button>
+          <button class="taglvl">${data[i].level}</button>
           <button class="tag">${data[i].tools}${data[i].languages[0]}</button>
           <button class="tag">${data[i].languages[1]}</button>
           <button class="tag">${data[i].languages[2]}</button>
@@ -54,6 +54,34 @@
       `;
           container.appendChild(content);
         }
+        const tags = container.querySelectorAll(".tagl");
+        tags.forEach((tag) => {
+          tag.addEventListener("click", function () {
+            const value = tag.textContent;
+            const cards = container.querySelectorAll(".containery");
+            cards.forEach((card) => {
+              if (card.textContent.includes(value)) {
+                card.style.display = "flex";
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
+        const lvlTags = container.querySelectorAll(".taglvl");
+        lvlTags.forEach((lvlTag) => {
+          lvlTag.addEventListener("click", function () {
+            const value = lvlTag.textContent;
+            const cards = container.querySelectorAll(".containery");
+            cards.forEach((card) => {
+              if (card.textContent.includes(value)) {
+                card.style.display = "flex";
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
       }
       allBtn.addEventListener("click", addContent);
     </script>

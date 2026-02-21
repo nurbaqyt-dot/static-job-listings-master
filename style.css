@@ -140,7 +140,40 @@ body {
   background-color: var(--primary-cyan);
   color: var(--white);
 }
+.tagl {
+  border: none;
+  background-color: var(--filter-tablets);
+  color: var(--primary-cyan);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
 
+.tagl:hover {
+  background-color: var(--primary-cyan);
+  color: var(--white);
+}
+.taglvl {
+  border: none;
+  background-color: var(--filter-tablets);
+  color: var(--primary-cyan);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.taglvl:hover {
+  background-color: var(--primary-cyan);
+  color: var(--white);
+}
 @media (max-width: 800px) {
   .job-card {
     flex-direction: column;
